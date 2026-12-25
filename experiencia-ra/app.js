@@ -165,8 +165,9 @@ async function abrirCamara() {
   }
   try {
     // Se pide el permiso antes de montar la escena, para poder explicar cualquier fallo.
-    const prueba = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
-    prueba.getTracks().forEach((p) => p.stop());
+    // MindAR recibe esa misma imagen, así el teléfono pregunta una sola vez.
+    const video = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+    navigator.mediaDevices.getUserMedia = async () => video;
   } catch (e) {
     return avisar(e.name === 'NotAllowedError'
       ? 'No diste permiso para la cámara. Actívalo en los ajustes del navegador y recarga la página, o usa "Ver sin cámara".'
