@@ -22,7 +22,7 @@ for lamina in datos["laminas"]:
     correctas = [o for o in lamina["pregunta"]["opciones"] if o["correcta"]]
     if len(lamina["partes"]) != 4 or len(correctas) != 1:
         raise SystemExit(f"Revisa la lámina {lamina['numero']}: necesita 4 partes y 1 respuesta correcta.")
-(WEB / "contenido.json").write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+(WEB / "contenido.json").write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 mind = (WEB / "laminas.mind").read_bytes()
 (WEB / "laminas.bin").write_bytes(gzip.compress(mind, 9, mtime=0))

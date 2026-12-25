@@ -37,7 +37,14 @@ $('archivos').onchange = async (e) => {
   const archivos = [...e.target.files].sort((a, b) => a.name.localeCompare(b.name, 'es', { numeric: true }));
   if (!archivos.length) return;
   $('descargar').disabled = true; $('avance').hidden = false; $('vistas').replaceChildren();
-  const imagenes = await Promise.all(archivos.map(async (a) => { const i = new Image(); i.src = URL.createObjectURL(a); await i.decode(); return i; }));
+  const imagenes = await Promise.all(archivos.map(async (a) => {
+    // Con 600 píxeles de ancho se reconocen igual y el archivo pesa menos.
+    const i = new Image(), c = document.createElement('canvas');
+    i.src = URL.createObjectURL(a); await i.decode();
+    c.width = 600; c.height = Math.round((600 * i.height) / i.width);
+    const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, c.width, c.height);
+    return c;
+  }));
   const inicio = performance.now(), compilador = new window.MINDAR.IMAGE.Compiler();
   const datos = await compilador.compileImageTargets(imagenes, (p) => { $('avance').value = p; $('estado').textContent = `Analizando: ${Math.round(p)} %`; });
   resultado = await compilador.exportData();
