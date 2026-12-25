@@ -252,7 +252,7 @@ function avisar(texto) {
 
 function salir() {
   // Recargar libera la cámara y la memoria del teléfono; todo sale de la copia guardada.
-  location.href = location.pathname + (parametros.has('contenido') ? '?contenido=' + parametros.get('contenido') : '');
+  location.reload();
 }
 
 $('volver').onclick = salir;
@@ -274,6 +274,8 @@ try {
 } catch {
   avisar('No se pudo cargar el contenido. Revisa tu conexión y vuelve a abrir la página.');
 }
+
+if (parametros.has('prueba')) import('./prueba.js');
 
 // Guarda la experiencia en el teléfono para que siga funcionando sin internet.
 if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
