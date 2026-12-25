@@ -1,0 +1,73 @@
+@font-face { font-family: Montserrat; src: url(fuentes/montserrat.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+:root { --marino: #1d2f4e; --crema: #f6efe5; --arena: #e9dccb; --naranja: #c8662b; --verde: #1f7a80; --rojo: #a8432f; --acento: var(--naranja); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--crema); color: var(--marino); font: 500 1rem/1.5 Montserrat, system-ui, sans-serif; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible { outline: 3px solid #ffc98f; outline-offset: 2px; }
+
+/* Inicio */
+#inicio { max-width: 44rem; margin: 0 auto; padding-bottom: 2rem; }
+#inicio > :not(.portada) { margin-inline: 1.25rem; }
+.portada { padding: max(2.2rem, env(safe-area-inset-top)) 1.25rem 2rem; background: var(--marino); color: #fff; border-radius: 0 0 1.75rem 1.75rem; }
+.equipo { margin: 0; color: #ffc98f; font-weight: 700; }
+h1 { margin: 0.3rem 0 0.7rem; font-size: clamp(1.9rem, 8vw, 2.9rem); font-weight: 800; line-height: 1.1; text-wrap: balance; }
+.portada > p { margin: 0; max-width: 34ch; }
+.acciones { display: grid; gap: 0.7rem; margin-top: 1.5rem; }
+.acciones button { min-height: 3.4rem; padding: 0.8rem 1.4rem; border-radius: 0.9rem; font-weight: 700; font-size: 1.05rem; }
+.principal { background: #e08a3e; color: #14223b; }
+.secundario { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px #ffffff70; }
+.acciones button:disabled { opacity: 0.6; cursor: progress; }
+.portada > .aviso { margin-top: 1rem; max-width: none; padding: 0.9rem 1rem; border-radius: 0.8rem; background: #fff; color: var(--rojo); font-weight: 600; }
+.pasos { display: grid; gap: 0.8rem; margin-block: 1.6rem 2rem; padding: 0; list-style: none; counter-reset: paso; }
+.pasos li { display: flex; gap: 0.8rem; align-items: center; counter-increment: paso; }
+.pasos li::before { content: counter(paso); }
+.pasos li::before, .lista b { flex: none; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--acento); color: #fff; font-weight: 800; line-height: 2.1rem; text-align: center; }
+h2 { margin: 0 0 0.8rem; font-size: 1.3rem; font-weight: 800; }
+.lista { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.lista button { display: flex; gap: 0.9rem; align-items: center; width: 100%; padding: 0.85rem 1rem; border-radius: 0.9rem; background: #fff; text-align: left; box-shadow: 0 1px 0 #1d2f4e1f; }
+.lista strong { display: block; line-height: 1.25; }
+.lista span span { font-size: 0.9rem; }
+footer { margin-top: 2rem; font-size: 0.85rem; }
+footer p { margin: 0 0 0.5rem; }
+
+/* Vista de cámara y visor */
+body.viendo { position: fixed; inset: 0; overflow: hidden; background: #000; }
+body.viendo.visor { background: radial-gradient(circle at 50% 38%, #fffaf3, var(--arena)); }
+a-scene { position: fixed !important; inset: 0; z-index: 0; }
+.a-canvas { touch-action: none; }
+#vista > * { position: fixed; z-index: 2; }
+.barra { inset: 0 0 auto; display: flex; align-items: center; gap: 0.7rem; padding: calc(0.6rem + env(safe-area-inset-top)) 0.9rem 0.6rem; background: var(--marino); color: #fff; }
+.barra button { width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #ffffff1f; }
+.barra svg { width: 1.5rem; display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+#titulo { flex: 1; line-height: 1.2; }
+#aciertos { padding: 0.25rem 0.7rem; border-radius: 1rem; background: #ffffff1f; font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
+.guia { inset: 0; pointer-events: none; display: grid; place-content: center; justify-items: center; gap: 1rem; color: #fff; text-align: center; }
+.guia .marco { width: min(78vw, 60vh, 30rem); aspect-ratio: 3 / 2; border: 4px dashed #fff; border-radius: 1rem; animation: latido 1.8s ease-in-out infinite; }
+.guia p { margin: 0; max-width: 30ch; padding: 0.6rem 1rem; border-radius: 0.8rem; background: #14223bd9; font-weight: 600; }
+@keyframes latido { 50% { opacity: 0.45; } }
+.cambiar { top: calc(4.6rem + env(safe-area-inset-top)); left: 0; right: 0; display: flex; justify-content: center; gap: 0.5rem; }
+.cambiar button { width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #fff; font-weight: 800; box-shadow: 0 1px 6px #1d2f4e33; }
+.cambiar button[aria-pressed=true] { background: var(--acento); color: #fff; }
+.panel { inset: auto 0 0; margin: 0 auto; max-width: 40rem; max-height: 48vh; overflow-y: auto; padding: 0.9rem 1rem calc(1rem + env(safe-area-inset-bottom)); border-radius: 1.4rem 1.4rem 0 0; background: #fff; box-shadow: 0 -4px 24px #1d2f4e33; }
+.fichas { display: flex; gap: 0.5rem; }
+.fichas button { min-width: 2.75rem; height: 2.75rem; padding: 0 0.6rem; border-radius: 1.4rem; background: var(--crema); font-weight: 800; }
+.fichas button:last-child { flex: 1; }
+.fichas button[aria-pressed=true] { background: var(--acento); color: #fff; }
+.panel h3 { margin: 0.8rem 0 0.2rem; font-size: 1.1rem; font-weight: 800; line-height: 1.25; }
+.panel p { margin: 0; }
+.opciones { display: grid; gap: 0.5rem; margin-top: 0.7rem; }
+.opciones button { min-height: 2.9rem; padding: 0.55rem 0.9rem; border-radius: 0.8rem; background: var(--crema); text-align: left; font-weight: 600; line-height: 1.3; }
+.opciones .bien { background: var(--verde); color: #fff; }
+.opciones .mal { background: var(--rojo); color: #fff; }
+.opciones button:disabled { cursor: default; }
+.panel .respuesta { margin-top: 0.7rem; padding-left: 0.8rem; box-shadow: inset 4px 0 0 var(--acento); }
+@media (orientation: landscape) and (max-height: 540px) {
+  .panel { inset: calc(3.9rem + env(safe-area-inset-top)) 0 0 auto; width: 44vw; max-height: none; margin: 0; border-radius: 1.4rem 0 0; }
+  .guia .marco { width: 48vh; }
+  .cambiar { right: 44vw; gap: 0.3rem; }
+  .cambiar button { width: 2.4rem; height: 2.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .guia .marco { animation: none; } }
+.mindar-ui-overlay { display: none !important; }

@@ -1,0 +1,44 @@
+.era-boton {
+	display: inline-block;
+	padding: 0.9rem 1.6rem;
+	border-radius: 0.6rem;
+	background: #1d2f4e;
+	color: #fff !important;
+	font-weight: 700;
+	text-decoration: none !important;
+}
+.era-boton:hover,
+.era-boton:focus-visible {
+	background: #c8752d;
+}
+.era-laminas {
+	display: grid;
+	gap: 0.75rem;
+	margin: 1.5rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+.era-laminas li {
+	display: flex;
+	gap: 1rem;
+	align-items: center;
+	padding: 0.9rem 1rem;
+	border: 1px solid #d9d2c6;
+	border-radius: 0.6rem;
+	background: #fbf8f3;
+	color: #1d2f4e;
+}
+.era-laminas strong {
+	display: block;
+}
+.era-numero {
+	flex: none;
+	width: 2.2rem;
+	height: 2.2rem;
+	border-radius: 50%;
+	background: #1d2f4e;
+	color: #fff;
+	font-weight: 700;
+	line-height: 2.2rem;
+	text-align: center;
+}

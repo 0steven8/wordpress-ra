@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WordPress en realidad aumentada</title>
+<meta name="description" content="Cinco láminas que explican el CMS WordPress con realidad aumentada. Se abre en el navegador, sin instalar nada.">
+<meta name="theme-color" content="#1d2f4e">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+<script defer src="lib/aframe-1.8.0.min.js"></script>
+<script type="module" src="lib/mindar-image-aframe-1.2.5.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+
+<main id="inicio">
+  <section class="portada">
+    <p class="equipo">Grupo Gamers</p>
+    <h1>WordPress en realidad aumentada</h1>
+    <p>Apunta la cámara a una lámina y descubre cómo funciona este CMS por dentro.</p>
+    <div class="acciones">
+      <button id="abrir-camara" class="principal" disabled>Preparando...</button>
+      <button id="abrir-visor" class="secundario" disabled>Ver sin cámara</button>
+    </div>
+    <p id="aviso" class="aviso" role="alert" hidden></p>
+  </section>
+  <ol class="pasos">
+    <li>Pulsa "Abrir la cámara" y da permiso.</li>
+    <li>Apunta a una lámina impresa o en pantalla.</li>
+    <li>Toca los números para leer cada parte.</li>
+  </ol>
+  <section>
+    <h2>Las cinco láminas</h2>
+    <ol id="lista" class="lista"></ol>
+  </section>
+  <footer>
+    <p>Entornos Virtuales de Aprendizaje. Ingeniería de Software, ESPOCH.</p>
+    <p>La imagen de la cámara se procesa en tu teléfono y no se envía ni se guarda.</p>
+    <p>Hecho con A-Frame y MindAR (licencia MIT), iconos de Lucide (ISC) y tipografía Montserrat (OFL).</p>
+  </footer>
+</main>
+
+<div id="vista" hidden>
+  <header class="barra">
+    <button id="volver" aria-label="Volver al inicio"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+    <strong id="titulo">Busca una lámina</strong>
+    <span id="aciertos" aria-label="Preguntas acertadas"></span>
+  </header>
+  <div id="guia" class="guia"><span class="marco"></span><p>Apunta a una de las cinco láminas, con buena luz y sin sombras.</p></div>
+  <nav id="cambiar" class="cambiar" aria-label="Elegir lámina" hidden></nav>
+  <section id="panel" class="panel" hidden>
+    <div id="fichas" class="fichas" role="group" aria-label="Partes de la lámina"></div>
+    <div id="contenido" aria-live="polite"></div>
+  </section>
+</div>
+
+<noscript>Esta experiencia necesita JavaScript activado en el navegador.</noscript>
+</body>
+</html>

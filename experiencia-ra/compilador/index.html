@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compilador de láminas</title>
+<link rel="icon" href="../icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estilos.css">
+<style>
+main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem; }
+h1 { font-size: 2rem; }
+label, main button { display: inline-block; margin: 1rem 0.6rem 1rem 0; padding: 0.8rem 1.3rem; border-radius: 0.8rem; background: var(--marino); color: #fff; font-weight: 700; cursor: pointer; }
+main button:disabled { opacity: 0.45; cursor: default; }
+input { position: absolute; opacity: 0; }
+progress { width: 100%; height: 1rem; accent-color: var(--naranja); }
+#vistas { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0.8rem; margin-top: 1.2rem; }
+figure { margin: 0; font-size: 0.85rem; font-weight: 600; }
+canvas { width: 100%; border-radius: 0.5rem; display: block; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Compilador de láminas</h1>
+  <p>Busca en cada imagen los puntos que la cámara podrá reconocer y los guarda en un solo archivo, laminas.mind. Las imágenes no salen de este equipo.</p>
+  <label>Elegir imágenes<input id="archivos" type="file" accept="image/png,image/jpeg" multiple></label>
+  <button id="descargar" disabled>Descargar laminas.mind</button>
+  <progress id="avance" max="100" value="0" hidden></progress>
+  <p id="estado" role="status">Elige las cinco láminas. Se ordenan por el nombre del archivo.</p>
+  <div id="vistas"></div>
+</main>
+<script type="module">
+import '../lib/compilador/mindar-image.prod.js';
+const $ = (id) => document.getElementById(id);
+let resultado = null;
+
+$('archivos').onchange = async (e) => {
+  const archivos = [...e.target.files].sort((a, b) => a.name.localeCompare(b.name, 'es', { numeric: true }));
+  if (!archivos.length) return;
+  $('descargar').disabled = true; $('avance').hidden = false; $('vistas').replaceChildren();
+  const imagenes = await Promise.all(archivos.map(async (a) => { const i = new Image(); i.src = URL.createObjectURL(a); await i.decode(); return i; }));
+  const inicio = performance.now(), compilador = new window.MINDAR.IMAGE.Compiler();
+  const datos = await compilador.compileImageTargets(imagenes, (p) => { $('avance').value = p; $('estado').textContent = `Analizando: ${Math.round(p)} %`; });
+  resultado = await compilador.exportData();
+  datos.forEach((d, i) => {
+    const c = document.createElement('canvas'), x = c.getContext('2d'), img = imagenes[i], v = d.trackingData[0];
+    c.width = img.width; c.height = img.height; x.drawImage(img, 0, 0); x.fillStyle = '#f6efe5b0'; x.fillRect(0, 0, c.width, c.height);
+    const m = d.matchingData[0], puntos = [...m.maximaPoints, ...m.minimaPoints];
+    x.fillStyle = '#a8432f'; puntos.forEach((p) => { x.beginPath(); x.arc(p.x / m.scale, p.y / m.scale, img.width / 160, 0, 7); x.fill(); });
+    const f = document.createElement('figure'); f.append(c, `Lámina ${i + 1}: ${puntos.length} puntos`); $('vistas').append(f);
+  });
+  $('estado').textContent = `Listo: ${archivos.length} láminas en ${((performance.now() - inicio) / 1000).toFixed(1)} segundos, ${Math.round(resultado.byteLength / 1024)} KB.`;
+  $('descargar').disabled = false;
+};
+
+$('descargar').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([resultado])); a.download = 'laminas.mind'; document.body.append(a); a.click(); a.remove();
+};
+</script>
+</body>
+</html>

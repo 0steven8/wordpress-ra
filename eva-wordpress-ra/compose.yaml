@@ -1,0 +1,55 @@
+# WordPress en realidad aumentada - Grupo Gamers
+# Sitio local en http://localhost:8086
+name: eva-wordpress-ra
+
+services:
+  basedatos:
+    image: mariadb:11.8.10
+    container_name: ra-basedatos
+    environment:
+      MARIADB_DATABASE: ${BD_NOMBRE}
+      MARIADB_USER: ${BD_USUARIO}
+      MARIADB_PASSWORD: ${BD_CLAVE}
+      MARIADB_ROOT_PASSWORD: ${BD_CLAVE_RAIZ}
+    volumes:
+      - datos_bd:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  wordpress:
+    image: wordpress:7.2.0-php8.4-apache
+    container_name: ra-wordpress
+    depends_on:
+      basedatos:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${PUERTO}:80"
+    environment: &conexion
+      WORDPRESS_DB_HOST: basedatos
+      WORDPRESS_DB_NAME: ${BD_NOMBRE}
+      WORDPRESS_DB_USER: ${BD_USUARIO}
+      WORDPRESS_DB_PASSWORD: ${BD_CLAVE}
+    volumes:
+      - datos_wp:/var/www/html
+      - ./plugin/experiencia-ra:/var/www/html/wp-content/plugins/experiencia-ra:ro
+      - ../experiencia-ra:/var/www/html/realidad-aumentada:ro
+
+  # Consola de WordPress: docker compose run --rm wp <orden>
+  wp:
+    image: wordpress:cli-php8.4
+    profiles: ["consola"]
+    user: "33:33"
+    depends_on:
+      - wordpress
+    environment: *conexion
+    volumes:
+      - datos_wp:/var/www/html
+      - ./plugin/experiencia-ra:/var/www/html/wp-content/plugins/experiencia-ra:ro
+      - ./contenido:/contenido:ro
+
+volumes:
+  datos_bd:
+  datos_wp:

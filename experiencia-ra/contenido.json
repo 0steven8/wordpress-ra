@@ -1,0 +1,209 @@
+{
+ "laminas": [
+  {
+   "numero": 1,
+   "titulo": "Qué es un CMS",
+   "idea": "Un CMS separa lo que dices de cómo se ve.",
+   "partes": [
+    {
+     "titulo": "Contenido",
+     "texto": "Son los textos e imágenes que escribe el autor. WordPress guarda los textos en una base de datos, separados del diseño."
+    },
+    {
+     "titulo": "Diseño",
+     "texto": "El tema toma ese contenido y decide colores, letras y distribución. Al cambiar de tema, lo escrito se conserva."
+    },
+    {
+     "titulo": "Panel",
+     "texto": "Desde el navegador se escribe, se publica y se configura el sitio, sin necesidad de programar."
+    },
+    {
+     "titulo": "WordPress.org y WordPress.com",
+     "texto": "El primero ofrece el programa gratuito para instalarlo en un servidor propio. El segundo es un servicio que aloja el sitio por ti."
+    }
+   ],
+   "pregunta": {
+    "texto": "Cambias el tema de tu sitio. ¿Qué pasa con tus entradas?",
+    "opciones": [
+     {
+      "texto": "Se borran",
+      "correcta": false
+     },
+     {
+      "texto": "Se conservan y cambia su apariencia",
+      "correcta": true
+     },
+     {
+      "texto": "Hay que escribirlas otra vez",
+      "correcta": false
+     }
+    ],
+    "explicacion": "El contenido está en la base de datos. El tema solo decide cómo se muestra."
+   }
+  },
+  {
+   "numero": 2,
+   "titulo": "Cómo funciona por dentro",
+   "idea": "Cada visita es un viaje de ida y vuelta.",
+   "partes": [
+    {
+     "titulo": "Navegador",
+     "texto": "Pide una dirección y recibe la página lista en HTML. No habla directamente con la base de datos."
+    },
+    {
+     "titulo": "Servidor web y PHP",
+     "texto": "Apache recibe la petición y PHP ejecuta el código de WordPress en el servidor."
+    },
+    {
+     "titulo": "WordPress",
+     "texto": "Averigua qué contenido se pidió, lo busca en la base de datos y lo une con el tema activo."
+    },
+    {
+     "titulo": "MariaDB",
+     "texto": "Guarda en tablas las entradas, las páginas, los usuarios y los ajustes. Las imágenes son archivos y van en una carpeta aparte."
+    }
+   ],
+   "pregunta": {
+    "texto": "¿Dónde se guarda el texto de una entrada?",
+    "opciones": [
+     {
+      "texto": "En la base de datos",
+      "correcta": true
+     },
+     {
+      "texto": "En un archivo HTML por cada entrada",
+      "correcta": false
+     },
+     {
+      "texto": "Dentro del tema",
+      "correcta": false
+     }
+    ],
+    "explicacion": "WordPress guarda el texto en la base de datos y arma la página cuando alguien la pide."
+   }
+  },
+  {
+   "numero": 3,
+   "titulo": "Núcleo, temas y plugins",
+   "idea": "Se amplía WordPress sin tocar su núcleo.",
+   "partes": [
+    {
+     "titulo": "Núcleo",
+     "texto": "Es el programa base. No se modifica: al actualizar WordPress, los cambios hechos en sus archivos se pierden."
+    },
+    {
+     "titulo": "Tema",
+     "texto": "Controla la apariencia: colores, tipografía y distribución. Solo hay un tema activo a la vez."
+    },
+    {
+     "titulo": "Plugins",
+     "texto": "Añaden funciones, como un formulario o una tienda. Esta experiencia también se muestra en WordPress con un plugin."
+    },
+    {
+     "titulo": "Carpeta wp-content",
+     "texto": "Reúne los temas, los plugins y los archivos subidos. Es la parte propia de cada sitio."
+    }
+   ],
+   "pregunta": {
+    "texto": "Necesitas un formulario de contacto. ¿Qué haces?",
+    "opciones": [
+     {
+      "texto": "Editar los archivos del núcleo",
+      "correcta": false
+     },
+     {
+      "texto": "Crear otra base de datos",
+      "correcta": false
+     },
+     {
+      "texto": "Instalar un plugin",
+      "correcta": true
+     }
+    ],
+    "explicacion": "Los plugins añaden funciones y siguen ahí después de actualizar el núcleo."
+   }
+  },
+  {
+   "numero": 4,
+   "titulo": "Contenidos",
+   "idea": "Cada tipo de contenido tiene su lugar.",
+   "partes": [
+    {
+     "titulo": "Entradas",
+     "texto": "Son publicaciones con fecha. En el blog aparecen de la más nueva a la más antigua."
+    },
+    {
+     "titulo": "Páginas",
+     "texto": "Guardan información estable, como \"Acerca de\" o \"Contacto\". No siguen el orden del blog."
+    },
+    {
+     "titulo": "Bloques",
+     "texto": "Cada párrafo, imagen o lista es una pieza que se agrega, se mueve y se configura por separado."
+    },
+    {
+     "titulo": "Categorías y medios",
+     "texto": "Las categorías agrupan entradas por tema. La biblioteca de medios reúne las imágenes y los archivos subidos."
+    }
+   ],
+   "pregunta": {
+    "texto": "¿Qué usas para publicar los datos de contacto del sitio?",
+    "opciones": [
+     {
+      "texto": "Una página",
+      "correcta": true
+     },
+     {
+      "texto": "Una entrada",
+      "correcta": false
+     },
+     {
+      "texto": "Una categoría",
+      "correcta": false
+     }
+    ],
+    "explicacion": "Los datos de contacto no dependen de una fecha, por eso van en una página."
+   }
+  },
+  {
+   "numero": 5,
+   "titulo": "Usuarios y seguridad",
+   "idea": "Cada persona recibe solo los permisos que necesita.",
+   "partes": [
+    {
+     "titulo": "Administrador y editor",
+     "texto": "El administrador controla todo el sitio. El editor publica y gestiona las entradas de todos."
+    },
+    {
+     "titulo": "Autor, colaborador y suscriptor",
+     "texto": "El autor publica lo suyo. El colaborador escribe, pero no publica. El suscriptor solo gestiona su perfil."
+    },
+    {
+     "titulo": "Actualizaciones",
+     "texto": "Corrigen fallos de seguridad. Conviene mantener al día el núcleo, los temas y los plugins."
+    },
+    {
+     "titulo": "Respaldos",
+     "texto": "Se copian la base de datos y los archivos. Con una sola de las dos partes, el sitio no se recupera completo."
+    }
+   ],
+   "pregunta": {
+    "texto": "Un compañero escribe y otra persona revisa antes de publicar. ¿Qué rol le das?",
+    "opciones": [
+     {
+      "texto": "Autor",
+      "correcta": false
+     },
+     {
+      "texto": "Colaborador",
+      "correcta": true
+     },
+     {
+      "texto": "Editor",
+      "correcta": false
+     }
+    ],
+    "explicacion": "El colaborador puede escribir sus entradas, pero no publicarlas."
+   }
+  }
+ ]
+}
