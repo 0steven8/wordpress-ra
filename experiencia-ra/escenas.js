@@ -105,7 +105,10 @@ function base(n) {
     },
     libre(objeto, alActualizar) { grupo.add(objeto); if (alActualizar) libres.push(alActualizar); return objeto; },
     alElegir: () => {},
+    alAccionar: () => {},
     elegir(i) { elegida = i; this.alElegir(i); },
+    // Botones de la escena que hacen algo, como "Instalar".
+    accionar(k) { elegida = -1; this.alAccionar(k); },
     get elegida() { return elegida; },
     entrar() { inicio = null; },
     actualizar(t) {
@@ -163,7 +166,7 @@ const ESCENAS = [
     const cara = lamina2d(u(400), u(440), () => {}); cara.position.z = 0.0255; sitio.add(cara);
     let estilo = 0, giro = 1, cambio = 0;
     const pintar = () => cara.pintar(pagina(ESTILOS[estilo], pintar)); pintar();
-    sitio.position.set(px(600), py(390), 0);
+    sitio.position.set(px(600), py(390), 0); sitio.userData.parte = 1;
     s.libre(sitio, (t, e) => {
       const k = rebote((e - 0.3) / 0.8); sitio.position.z = 0.16 * k; sitio.scale.setScalar(Math.max(0.001, k));
       if (giro < 1) { giro = Math.min(1, giro + 0.035); if (giro > 0.5 && cambio) { cambio = 0; estilo = (estilo + 1) % 3; pintar(); } }
@@ -196,17 +199,17 @@ const ESCENAS = [
     });
   },
 
-  // 3. Capas inclinadas que se separan al elegir una.
+  // 3. Capas inclinadas que se separan al elegir una. Los dos botones actualizan el núcleo e instalan un plugin.
   (s) => {
-    const capas = [['cog', 'Núcleo', ACENTOS[2], 2], ['paintbrush', 'Tema', VERDE, 1], ['puzzle', 'Plugins', NARANJA, 0], ['folder', 'wp-content', MARINO, 3]];
-    const objetos = capas.map(([icono, nombre, color, fila]) => {
-      const g = new T.Group(), W = 0.52, H = 0.2, cuerpo = new T.Group();
+    const capas = [['cog', 'Núcleo', ACENTOS[2]], ['paintbrush', 'Tema', VERDE], ['puzzle', 'Plugins', NARANJA], ['folder', 'wp-content', MARINO]];
+    const objetos = capas.map(([icono, nombre, color], fila) => {
+      const g = new T.Group(), W = 0.52, H = 0.165, cuerpo = new T.Group();
       cuerpo.add(losa(W, H, 0.035, color));
       const cara = lamina2d(W, H, () => {}, 800);
-      const dibujo = (x, w, h) => { dibujarIcono(x, icono, 60, h / 2 - 68, 136, BLANCO, () => cara.pintar(dibujo)); texto(x, nombre, w * 0.63, h / 2 + 4, 88, BLANCO, w * 0.62); };
-      cara.pintar(dibujo); cara.position.z = 0.0405; cuerpo.add(cara); cuerpo.rotation.x = -0.72; g.add(cuerpo);
+      const dibujo = (x, w, h) => { dibujarIcono(x, icono, 56, h / 2 - 60, 120, BLANCO, () => cara.pintar(dibujo)); texto(x, nombre, w * 0.62, h / 2 + 4, 82, BLANCO, w * 0.62); };
+      cara.pintar(dibujo); cara.position.z = 0.0405; cuerpo.add(cara); cuerpo.rotation.x = -0.6; g.add(cuerpo); g.userData.cuerpo = cuerpo;
       g.position.set(0, 0.235 - fila * 0.157, 0); g.userData.y = g.position.y; g.userData.fila = fila; g.userData.alto = 0.2;
-      g.userData.esquina = [-W / 2, 0.06];
+      g.userData.esquina = [-W / 2 - 0.022, 0.012];
       s.parte(g, { alto: 0.2, sombreada: false }); g.userData.badge.position.z = 0.12;
       return g;
     });
@@ -216,9 +219,38 @@ const ESCENAS = [
       const dy = e < 0 || f === fe ? 0 : f < fe ? 0.035 : -0.035, dx = i === e ? 0.06 : 0;
       g.position.y += (g.userData.y + dy - g.position.y) * 0.12; g.position.x += (dx - g.position.x) * 0.12;
     }));
-    [['refresh-cw', 'Actualizar', [40, 40, 170, 170], ACENTOS[2]], ['download', 'Instalar', [990, 560, 170, 170], VERDE]].forEach(([i, n, z, c], k) => {
-      const f = ficha(z, i, n, c); s.libre(f, (t, e) => { const a = rebote((e - 0.6 - k * 0.15) / 0.7); f.position.z = 0.06 * a; f.scale.setScalar(Math.max(0.001, a)); });
+    // Lo que hace cada botón, contado en segundos desde que se toca.
+    const hechos = [null, null], [nucleo, tema, plugins, carpeta] = objetos;
+    s.libre(new T.Group(), (t) => hechos.forEach((h, k) => { if (h === 'ya') hechos[k] = t; }));
+    const botones = [['refresh-cw', 'Actualizar', [40, 40, 170, 170], ACENTOS[2]], ['download', 'Instalar', [990, 560, 170, 170], VERDE]].map(([i, n, z, c], k) => {
+      const f = ficha(z, i, n, c); f.userData.accion = k;
+      return s.libre(f, (t, e) => {
+        const a = rebote((e - 0.6 - k * 0.15) / 0.7), d = hechos[k] === null ? 9 : t - hechos[k];
+        f.position.z = 0.09 * a - Math.max(0, 1 - Math.abs(d - 0.12) / 0.12) * 0.06; f.scale.setScalar(Math.max(0.001, a * (1 + Math.max(0, Math.sin(t * 2.4 - k * 1.5)) * 0.05)));
+      });
     });
+    // Actualizar: el núcleo da una vuelta completa y las otras tres capas muestran que se conservan.
+    const vistos = [tema, plugins, carpeta].map((g) => {
+      const v = lamina2d(0.085, 0.085, () => {}, 1800), dibujo = (x, w) => { x.fillStyle = BLANCO; x.beginPath(); x.arc(w / 2, w / 2, w / 2 - 1, 0, 7); x.fill(); x.fillStyle = '#2f7d4f'; x.beginPath(); x.arc(w / 2, w / 2, w / 2 - 7, 0, 7); x.fill(); dibujarIcono(x, 'check', w * 0.2, w * 0.2, w * 0.6, BLANCO, () => v.pintar(dibujo)); };
+      v.pintar(dibujo); v.position.set(0.25, 0.045, 0.13); v.material.depthTest = false; v.renderOrder = 6; g.add(v); return v;
+    });
+    // Instalar: una pieza nueva sale del botón y se une a la capa de plugins.
+    const nuevo = new T.Group(), NW = 0.25, NH = 0.1; nuevo.add(losa(NW, NH, 0.03, '#f0b25f', 0.014));
+    const rotulo = lamina2d(NW, NH, () => {}, 1400), pintarNuevo = (x, w, h) => { dibujarIcono(x, 'puzzle', 14, h / 2 - 30, 60, MARINO, () => rotulo.pintar(pintarNuevo)); texto(x, 'Formulario', w * 0.62, h / 2 + 2, 40, MARINO, w * 0.66); };
+    rotulo.pintar(pintarNuevo); rotulo.position.z = 0.0355; nuevo.add(rotulo);
+    s.libre(nuevo, (t) => {
+      const d = hechos[1] === null ? -1 : t - hechos[1], a = suave((d - 0.15) / 0.9), o = botones[1].position;
+      nuevo.visible = d > 0.15;
+      nuevo.position.set(o.x + (plugins.position.x + 0.32 - o.x) * a, o.y + (plugins.position.y + 0.015 - o.y) * a, 0.16 + Math.sin(a * Math.PI) * 0.12 + 0.12 * a);
+      nuevo.scale.setScalar(Math.max(0.001, 0.4 + 0.6 * a)); nuevo.rotation.z = (1 - a) * 0.7;
+    });
+    s.libre(new T.Group(), (t) => {
+      const d = hechos[0] === null ? 9 : t - hechos[0];
+      nucleo.userData.cuerpo.rotation.x = -0.6 - suave(d / 1.1) * Math.PI * 2;
+      vistos.forEach((v, k) => { const a = d > 8 ? 0 : rebote((d - 1 - k * 0.18) / 0.4); v.visible = a > 0.01; v.scale.setScalar(Math.max(0.001, a)); });
+    });
+    s.alAccionar = (k) => { hechos[0] = null; if (k === 0) hechos[1] = null; hechos[k] = 'ya'; };
+    s.alElegir = () => { hechos[0] = hechos[1] = null; };
   },
 
   // 4. Una página que se arma con bloques.
@@ -236,6 +268,7 @@ const ESCENAS = [
       const dibujo = (c, a, b) => { const t = Math.min(b * 0.7, 110); dibujarIcono(c, icono, k === 2 || k === 0 ? 20 : a / 2 - t / 2, b / 2 - t / 2, t, BLANCO, () => cara.pintar(dibujo));
         if (k === 0) texto(c, 'Encabezado', a * 0.6, b / 2 + 2, 34, BLANCO); if (k === 2) [170, 140, 160].forEach((l, i) => { c.fillStyle = BLANCO; c.beginPath(); c.roundRect(130, 38 + i * 24, l, 10, 5); c.fill(); }); };
       cara.pintar(dibujo); cara.position.z = 0.033; g.add(cara);
+      g.userData.parte = 2;
       s.libre(g, (t, e) => {
         desde ??= t - e; const a = suave((t - desde - 0.5 - k * 0.32) / 0.75);
         g.visible = a > 0; g.position.set(px(x), py(y) + (1 - a) * 0.12, 0.07 + (1 - a) * 0.4); g.rotation.z = (1 - a) * (k % 2 ? 0.9 : -0.9);

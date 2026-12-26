@@ -78,12 +78,12 @@ const DIBUJOS = [
       flecha('M590 164L620 190L590 216') + flecha('M610 584L580 610L610 636')];
   },
   (I, a) => {
-    const capas = [['puzzle', 'Plugins', NARANJA], ['paintbrush', 'Tema', VERDE], ['cog', 'Núcleo', a], ['folder', 'wp-content', MARINO]];
+    const capas = [['cog', 'Núcleo', a], ['paintbrush', 'Tema', VERDE], ['puzzle', 'Plugins', NARANJA], ['folder', 'wp-content', MARINO]];
     const z = [[250, 60, 700, 690], [40, 40, 170, 170], [990, 560, 170, 170]];
     return [z, `<rect x="250" y="60" width="700" height="690" rx="40" fill="${CREMA}" stroke="${MARINO}" stroke-width="6"/>` +
       capas.map(([i, t, c], k) => { const y = 95 + k * 158;
         return `<path d="M420 ${y}H910L780 ${y + 128}H290Z" fill="${MARINO}" transform="translate(10 14)"/><path d="M420 ${y}H910L780 ${y + 128}H290Z" fill="${c}" stroke="${MARINO}" stroke-width="6" stroke-linejoin="round"/>` +
-          icono(I, i, 400, y + 22, 84, BLANCO) + texto(t, 520, y + 80, 44, BLANCO, 'start') + [0, 1, 2, 3].slice(k).map((j) => `<circle cx="${820 - j * 26}" cy="${y + 24}" r="8" fill="#fff"/>`).join(''); }).join('') +
+          icono(I, i, 400, y + 22, 84, BLANCO) + texto(t, 520, y + 80, 44, BLANCO, 'start') + [0, 1, 2, 3].slice(0, k + 1).map((j) => `<circle cx="${820 - j * 26}" cy="${y + 24}" r="8" fill="#fff"/>`).join(''); }).join('') +
       ficha(I, 'refresh-cw', 'Actualizar', z[1], a) + ficha(I, 'download', 'Instalar', z[2], VERDE)];
   },
   (I, a) => {

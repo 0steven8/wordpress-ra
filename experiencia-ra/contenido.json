@@ -22,6 +22,7 @@
      "texto": "El primero ofrece el programa gratuito para instalarlo en un servidor propio. El segundo es un servicio que aloja el sitio por ti."
     }
    ],
+   "acciones": [],
    "pregunta": {
     "texto": "Cambias el tema de tu sitio. ¿Qué pasa con tus entradas?",
     "opciones": [
@@ -63,6 +64,7 @@
      "texto": "Guarda en tablas las entradas, las páginas, los usuarios y los ajustes. Las imágenes son archivos y van en una carpeta aparte."
     }
    ],
+   "acciones": [],
    "pregunta": {
     "texto": "¿Dónde se guarda el texto de una entrada?",
     "opciones": [
@@ -102,6 +104,16 @@
     {
      "titulo": "Carpeta wp-content",
      "texto": "Reúne los temas, los plugins y los archivos subidos. Es la parte propia de cada sitio."
+    }
+   ],
+   "acciones": [
+    {
+     "titulo": "Actualizar",
+     "texto": "Cambia los archivos del núcleo por los de la versión nueva. El tema, los plugins y los archivos que subiste se conservan."
+    },
+    {
+     "titulo": "Instalar",
+     "texto": "Agrega un plugin nuevo dentro de wp-content, por ejemplo un formulario. Después se activa y su función aparece en el sitio."
     }
    ],
    "pregunta": {
@@ -145,6 +157,7 @@
      "texto": "Las categorías agrupan entradas por tema. La biblioteca de medios reúne las imágenes y los archivos subidos."
     }
    ],
+   "acciones": [],
    "pregunta": {
     "texto": "¿Qué usas para publicar los datos de contacto del sitio?",
     "opciones": [
@@ -186,6 +199,7 @@
      "texto": "Se copian la base de datos y los archivos. Con una sola de las dos partes, el sitio no se recupera completo."
     }
    ],
+   "acciones": [],
    "pregunta": {
     "texto": "Un compañero escribe y otra persona revisa antes de publicar. ¿Qué rol le das?",
     "opciones": [

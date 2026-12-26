@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Experiencia de realidad aumentada
  * Description:       Muestra la experiencia "WordPress en realidad aumentada" en una página y le entrega el contenido de las láminas, que se escribe como entradas del sitio.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 7.0
  * Requires PHP:      8.3
  * Author:            Grupo Gamers
@@ -26,6 +26,7 @@ function era_texto( string $html ): string {
  * Convierte una entrada en los datos de una lámina.
  *
  * Primer párrafo: idea central. Cada encabezado con su párrafo: una parte.
+ * Encabezado que empieza por "Acción:": texto de un botón de la escena.
  * Encabezado que empieza por "Pregunta:": pregunta, con sus opciones en una
  * lista (la correcta en negrita) y un párrafo final de explicación.
  */
@@ -35,6 +36,7 @@ function era_leer_lamina( WP_Post $entrada, int $numero ): array {
 		'titulo'   => era_texto( get_the_title( $entrada ) ),
 		'idea'     => '',
 		'partes'   => array(),
+		'acciones' => array(),
 		'pregunta' => array( 'texto' => '', 'opciones' => array(), 'explicacion' => '' ),
 	);
 	$zona = 'idea';
@@ -48,8 +50,9 @@ function era_leer_lamina( WP_Post $entrada, int $numero ): array {
 					$zona                         = 'pregunta';
 					$lamina['pregunta']['texto'] = trim( substr( $texto, strlen( 'Pregunta:' ) ) );
 				} else {
-					$zona               = 'parte';
-					$lamina['partes'][] = array( 'titulo' => $texto, 'texto' => '' );
+					$es_accion         = str_starts_with( $texto, 'Acción:' );
+					$zona              = $es_accion ? 'acciones' : 'partes';
+					$lamina[ $zona ][] = array( 'titulo' => $es_accion ? trim( substr( $texto, strlen( 'Acción:' ) ) ) : $texto, 'texto' => '' );
 				}
 				break;
 
@@ -59,8 +62,8 @@ function era_leer_lamina( WP_Post $entrada, int $numero ): array {
 				} elseif ( 'pregunta' === $zona ) {
 					$lamina['pregunta']['explicacion'] = trim( $lamina['pregunta']['explicacion'] . ' ' . $texto );
 				} else {
-					$ultima                               = array_key_last( $lamina['partes'] );
-					$lamina['partes'][ $ultima ]['texto'] = trim( $lamina['partes'][ $ultima ]['texto'] . ' ' . $texto );
+					$ultima                             = array_key_last( $lamina[ $zona ] );
+					$lamina[ $zona ][ $ultima ]['texto'] = trim( $lamina[ $zona ][ $ultima ]['texto'] . ' ' . $texto );
 				}
 				break;
 
@@ -116,8 +119,8 @@ add_action(
 add_action(
 	'init',
 	function () {
-		wp_register_script( 'era-editor', plugins_url( 'editor.js', __FILE__ ), array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-server-side-render' ), '1.0.0', true );
-		wp_register_style( 'era-bloque', plugins_url( 'bloque.css', __FILE__ ), array(), '1.0.0' );
+		wp_register_script( 'era-editor', plugins_url( 'editor.js', __FILE__ ), array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-server-side-render' ), '1.1.0', true );
+		wp_register_style( 'era-bloque', plugins_url( 'bloque.css', __FILE__ ), array(), '1.1.0' );
 		register_block_type(
 			'experiencia-ra/experiencia',
 			array(

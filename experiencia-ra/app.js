@@ -37,6 +37,8 @@ function mostrarLamina(n) {
     ...l.partes.map((p, i) => crear('button', { textContent: i + 1, ariaLabel: p.titulo, onclick: () => elegir(i) })),
     crear('button', { textContent: 'Pregunta', onclick: preguntar }),
   );
+  $('acciones').hidden = !l.acciones?.length;
+  $('acciones').replaceChildren('Prueba:', ...(l.acciones ?? []).map((a, k) => crear('button', { textContent: a.titulo, onclick: () => accionar(k) })));
   $('panel').hidden = false;
   escribir(l.idea, 'Toca un número en la escena o aquí para leer cada parte.');
   marcar();
@@ -49,6 +51,7 @@ function escribir(titulo, texto) {
 
 function marcar() {
   [...$('fichas').children].forEach((b, i) => b.setAttribute('aria-pressed', i === parte));
+  [...$('acciones').children].forEach((b, k) => b.setAttribute('aria-pressed', k + 10 === parte));
   [...$('cambiar').children].forEach((b, i) => b.setAttribute('aria-pressed', i === actual));
   const buenas = Object.values(respuestas).filter(Boolean).length;
   $('aciertos').textContent = `Aciertos: ${buenas}/${laminas.length}`;
@@ -60,6 +63,16 @@ function elegir(i) {
   const p = laminas[actual].partes[i];
   escribir(p.titulo, p.texto);
   escenas[actual]?.elegir(i);
+  marcar();
+}
+
+// Botones de la escena que muestran un cambio, como "Instalar".
+function accionar(k) {
+  const a = laminas[actual]?.acciones?.[k];
+  if (!a) return;
+  parte = k + 10;
+  escribir(a.titulo, a.texto);
+  escenas[actual]?.accionar(k);
   marcar();
 }
 
@@ -114,8 +127,8 @@ function escucharToques(lienzo, camara) {
     rayo.setFromCamera(new T.Vector2(((e.clientX - c.left) / c.width) * 2 - 1, 1 - ((e.clientY - c.top) / c.height) * 2), cam);
     for (const { object } of rayo.intersectObject(escenas[actual].grupo, true)) {
       let o = object;
-      while (o && o.userData.parte === undefined) o = o.parent;
-      if (o) { elegir(o.userData.parte); return; }
+      while (o && o.userData.parte === undefined && o.userData.accion === undefined) o = o.parent;
+      if (o) { if (o.userData.accion === undefined) elegir(o.userData.parte); else accionar(o.userData.accion); return; }
     }
   });
 }
@@ -159,6 +172,21 @@ async function cargarLaminas() {
   return URL.createObjectURL(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).blob());
 }
 
+// Acercamiento de la propia cámara, para quien está lejos de la lámina proyectada.
+let pista = null;
+function prepararAcercar() {
+  const zoom = pista?.getCapabilities?.().zoom, b = $('acercar');
+  if (!zoom || zoom.max < zoom.min * 2) return;
+  const normal = pista.getSettings().zoom ?? Math.max(1, zoom.min);
+  let cerca = false;
+  b.hidden = false;
+  b.onclick = async () => {
+    try { await pista.applyConstraints({ advanced: [{ zoom: cerca ? normal : Math.min(zoom.max, normal * 2) }] }); } catch { b.hidden = true; return; }
+    cerca = !cerca;
+    b.textContent = cerca ? 'Alejar' : 'Acercar';
+  };
+}
+
 async function abrirCamara() {
   if (!navigator.mediaDevices?.getUserMedia) {
     return avisar('Este navegador no permite usar la cámara. Abre el enlace en Chrome (Android) o Safari (iPhone), o usa "Ver sin cámara".');
@@ -168,6 +196,7 @@ async function abrirCamara() {
     // MindAR recibe esa misma imagen, así el teléfono pregunta una sola vez.
     const video = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
     navigator.mediaDevices.getUserMedia = async () => video;
+    pista = video.getVideoTracks()[0];
   } catch (e) {
     return avisar(e.name === 'NotAllowedError'
       ? 'No diste permiso para la cámara. Actívalo en los ajustes del navegador y recarga la página, o usa "Ver sin cámara".'
@@ -178,6 +207,7 @@ async function abrirCamara() {
     '<a-camera position="0 0 0" look-controls="enabled: false" wasd-controls="enabled: false"></a-camera>'
       + laminas.map((_, i) => `<a-entity mindar-image-target="targetIndex: ${i}"></a-entity>`).join(''),
   );
+  prepararAcercar();
   escenaAF.addEventListener('arError', () => { salir(); avisar('No se pudo iniciar la cámara. Recarga la página o usa "Ver sin cámara".'); });
   escenaAF.querySelectorAll('[mindar-image-target]').forEach((ancla, n) => {
     ancla.addEventListener('targetFound', () => {

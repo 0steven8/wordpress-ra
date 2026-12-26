@@ -50,11 +50,15 @@ a-scene { position: fixed !important; inset: 0; z-index: 0; }
 .cambiar { top: calc(4.6rem + env(safe-area-inset-top)); left: 0; right: 0; display: flex; justify-content: center; gap: 0.5rem; }
 .cambiar button { width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #fff; font-weight: 800; box-shadow: 0 1px 6px #1d2f4e33; }
 .cambiar button[aria-pressed=true] { background: var(--acento); color: #fff; }
+.acercar { top: calc(4.6rem + env(safe-area-inset-top)); right: 0.9rem; min-height: 2.75rem; padding: 0 1.1rem; border-radius: 1.4rem; background: #fff; font-weight: 800; box-shadow: 0 1px 6px #1d2f4e33; }
 .panel { inset: auto 0 0; margin: 0 auto; max-width: 40rem; max-height: 48vh; overflow-y: auto; padding: 0.9rem 1rem calc(1rem + env(safe-area-inset-bottom)); border-radius: 1.4rem 1.4rem 0 0; background: #fff; box-shadow: 0 -4px 24px #1d2f4e33; }
 .fichas { display: flex; gap: 0.5rem; }
 .fichas button { min-width: 2.75rem; height: 2.75rem; padding: 0 0.6rem; border-radius: 1.4rem; background: var(--crema); font-weight: 800; }
 .fichas button:last-child { flex: 1; }
 .fichas button[aria-pressed=true] { background: var(--acento); color: #fff; }
+.acciones-escena { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.6rem; font-weight: 700; font-size: 0.95rem; }
+.acciones-escena button { flex: 1; min-height: 2.75rem; padding: 0 0.6rem; border-radius: 1.4rem; background: #fff; box-shadow: inset 0 0 0 2px var(--acento); color: var(--acento); font-weight: 800; }
+.acciones-escena button[aria-pressed=true] { background: var(--acento); color: #fff; }
 .panel h3 { margin: 0.8rem 0 0.2rem; font-size: 1.1rem; font-weight: 800; line-height: 1.25; }
 .panel p { margin: 0; }
 .opciones { display: grid; gap: 0.5rem; margin-top: 0.7rem; }
@@ -67,6 +71,7 @@ a-scene { position: fixed !important; inset: 0; z-index: 0; }
   .panel { inset: calc(3.9rem + env(safe-area-inset-top)) 0 0 auto; width: 44vw; max-height: none; margin: 0; border-radius: 1.4rem 0 0; }
   .guia .marco { width: 48vh; }
   .cambiar { right: 44vw; gap: 0.3rem; }
+  .acercar { right: calc(44vw + 0.9rem); }
   .cambiar button { width: 2.4rem; height: 2.4rem; }
 }
 @media (prefers-reduced-motion: reduce) { .guia .marco { animation: none; } }

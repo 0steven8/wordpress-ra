@@ -28,7 +28,7 @@
   </section>
   <ol class="pasos">
     <li>Pulsa "Abrir la cámara" y da permiso.</li>
-    <li>Apunta a una lámina impresa o en pantalla.</li>
+    <li>Apunta a la lámina que se proyecta en la pantalla.</li>
     <li>Toca los números para leer cada parte.</li>
   </ol>
   <section>
@@ -48,10 +48,12 @@
     <strong id="titulo">Busca una lámina</strong>
     <span id="aciertos" aria-label="Preguntas acertadas"></span>
   </header>
-  <div id="guia" class="guia"><span class="marco"></span><p>Apunta a una de las cinco láminas, con buena luz y sin sombras.</p></div>
+  <div id="guia" class="guia"><span class="marco"></span><p>Apunta a una de las cinco láminas. Si está lejos, acércate o pulsa "Acercar".</p></div>
+  <button id="acercar" class="acercar" hidden>Acercar</button>
   <nav id="cambiar" class="cambiar" aria-label="Elegir lámina" hidden></nav>
   <section id="panel" class="panel" hidden>
     <div id="fichas" class="fichas" role="group" aria-label="Partes de la lámina"></div>
+    <div id="acciones" class="acciones-escena" role="group" aria-label="Acciones de la escena" hidden></div>
     <div id="contenido" aria-live="polite"></div>
   </section>
 </div>
