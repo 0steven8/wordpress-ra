@@ -179,7 +179,7 @@ function prepararAcercar() {
   if (!zoom || zoom.max < zoom.min * 2) return;
   const normal = pista.getSettings().zoom ?? Math.max(1, zoom.min);
   let cerca = false;
-  b.hidden = false;
+  b.hidden = $('o-acercar').hidden = false;
   b.onclick = async () => {
     try { await pista.applyConstraints({ advanced: [{ zoom: cerca ? normal : Math.min(zoom.max, normal * 2) }] }); } catch { b.hidden = true; return; }
     cerca = !cerca;

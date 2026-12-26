@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Experiencia de realidad aumentada
  * Description:       Muestra la experiencia "WordPress en realidad aumentada" en una página y le entrega el contenido de las láminas, que se escribe como entradas del sitio.
- * Version:           1.1.0
+ * Version:           1.0.0
  * Requires at least: 7.0
  * Requires PHP:      8.3
  * Author:            Grupo Gamers
@@ -119,8 +119,8 @@ add_action(
 add_action(
 	'init',
 	function () {
-		wp_register_script( 'era-editor', plugins_url( 'editor.js', __FILE__ ), array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-server-side-render' ), '1.1.0', true );
-		wp_register_style( 'era-bloque', plugins_url( 'bloque.css', __FILE__ ), array(), '1.1.0' );
+		wp_register_script( 'era-editor', plugins_url( 'editor.js', __FILE__ ), array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-server-side-render' ), '1.0.0', true );
+		wp_register_style( 'era-bloque', plugins_url( 'bloque.css', __FILE__ ), array(), '1.0.0' );
 		register_block_type(
 			'experiencia-ra/experiencia',
 			array(
