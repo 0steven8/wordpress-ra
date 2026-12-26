@@ -230,7 +230,7 @@ async function abrirVisor(n = 0) {
   $('cambiar').replaceChildren(...laminas.map((l, i) => crear('button', { textContent: l.numero, ariaLabel: l.titulo, onclick: () => ver(i) })));
   await montar({}, '<a-entity camera="fov: 40; near: 0.05" look-controls="enabled: false" wasd-controls="enabled: false" position="0 0 2"></a-entity>');
 
-  const giro = new T.Group(), fondo = new Image();
+  const giro = new T.Group();
   escenaAF.object3D.add(giro);
   let rx = -0.35, ry = 0.3, zoom = 1, plano = null;
   visor = {

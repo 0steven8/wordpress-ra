@@ -1,6 +1,6 @@
 // Guarda los archivos en el teléfono: la segunda vez abre al instante y sin internet.
 // codigo/preparar_publicacion.py cambia la versión en cada publicación.
-const VERSION = 'wordpress-ra-08d4e0a2';
+const VERSION = 'wordpress-ra-06cd0be5';
 const ARCHIVOS = [
   './', 'estilos.css', 'app.js', 'escenas.js', 'iconos.js', 'contenido.json', 'icono.svg', 'laminas.bin',
   'fuentes/montserrat.woff2', 'lib/aframe-1.8.0.min.js', 'lib/mindar-image-aframe-1.2.5.js',
