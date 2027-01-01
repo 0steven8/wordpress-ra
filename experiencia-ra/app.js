@@ -224,6 +224,7 @@ async function abrirCamara() {
 /* ---------- Sin cámara ---------- */
 
 async function abrirVisor(n = 0) {
+  abriendo = true;
   document.body.classList.add('visor');
   $('guia').hidden = true;
   $('cambiar').hidden = false;
@@ -286,8 +287,10 @@ function salir() {
 }
 
 $('volver').onclick = salir;
+let abriendo = false;   // la persona ya eligió una opción del inicio
 $('abrir-camara').onclick = async (e) => {
   avisar('');
+  abriendo = true;
   e.currentTarget.disabled = true;
   try { await abrirCamara(); } finally { $('abrir-camara').disabled = false; }
 };
@@ -308,4 +311,8 @@ try {
 if (parametros.has('prueba')) import('./prueba.js');
 
 // Guarda la experiencia en el teléfono para que siga funcionando sin internet.
-if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  // Si llega una versión nueva y la persona sigue en el inicio, la muestra sin esperar otra visita.
+  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => { if (!abriendo) location.reload(); }, { once: true });
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}

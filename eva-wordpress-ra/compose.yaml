@@ -1,4 +1,4 @@
-# WordPress en realidad aumentada - Grupo Gamers
+# WordPress en realidad aumentada, Grupo Gamers
 # Sitio local en http://localhost:8086
 name: eva-wordpress-ra
 
@@ -37,7 +37,7 @@ services:
       - ./plugin/experiencia-ra:/var/www/html/wp-content/plugins/experiencia-ra:ro
       - ../experiencia-ra:/var/www/html/realidad-aumentada:ro
 
-  # Consola de WordPress: docker compose run --rm wp <orden>
+  # Consola de WordPress: docker compose run --rm wp ORDEN
   wp:
     image: wordpress:cli-php8.4
     profiles: ["consola"]

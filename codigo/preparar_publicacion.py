@@ -22,7 +22,10 @@ for lamina in datos["laminas"]:
     correctas = [o for o in lamina["pregunta"]["opciones"] if o["correcta"]]
     if len(lamina["partes"]) != 4 or len(correctas) != 1:
         raise SystemExit(f"Revisa la lámina {lamina['numero']}: necesita 4 partes y 1 respuesta correcta.")
-(WEB / "contenido.json").write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+copia = WEB / "contenido.json"
+anterior = json.loads(copia.read_text(encoding="utf-8"))["laminas"] if copia.exists() else []
+cambiadas = [n["titulo"] for n in datos["laminas"] if n not in anterior]
+copia.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 mind = (WEB / "laminas.mind").read_bytes()
 (WEB / "laminas.bin").write_bytes(gzip.compress(mind, 9, mtime=0))
@@ -34,4 +37,5 @@ for archivo in sorted(p for p in WEB.rglob("*") if p.is_file() and p != sw):
     huella.update(archivo.read_bytes())
 sw.write_text(re.sub(r"wordpress-ra-\w+'", f"wordpress-ra-{huella.hexdigest()[:8]}'", codigo, count=1), encoding="utf-8", newline="\n")
 
-print(f"{len(datos['laminas'])} láminas exportadas; versión {huella.hexdigest()[:8]}")
+print(f"{len(datos['laminas'])} láminas exportadas, versión {huella.hexdigest()[:8]}")
+print("Láminas con texto nuevo: " + (", ".join(cambiadas) or "ninguna"))
