@@ -67,6 +67,27 @@ a-scene { position: fixed !important; inset: 0; z-index: 0; }
 .opciones .mal { background: var(--rojo); color: #fff; }
 .opciones button:disabled { cursor: default; }
 .panel .respuesta { margin-top: 0.7rem; padding-left: 0.8rem; box-shadow: inset 4px 0 0 var(--acento); }
+.respuesta .puntos { margin-bottom: 0.3rem; font-weight: 600; }
+.puntos b { display: inline-block; margin-right: 0.25rem; padding: 0.1rem 0.7rem; border-radius: 1rem; background: var(--verde); color: #fff; font-weight: 800; animation: saltar 0.5s ease-out; }
+.ver-resultado { width: 100%; min-height: 2.9rem; margin-top: 0.7rem; border-radius: 0.8rem; background: #e08a3e; color: #14223b; font-weight: 800; }
+@keyframes saltar { 0% { transform: scale(0.4); } 60% { transform: scale(1.18); } }
+
+/* Resultado final */
+#vista > .resultado { inset: 0; z-index: 4; display: grid; overflow: hidden auto; padding: calc(1.5rem + env(safe-area-inset-top)) 1.25rem calc(1.5rem + env(safe-area-inset-bottom)); background: var(--marino); color: #fff; text-align: center; }
+.tarjeta { position: relative; width: min(100%, 26rem); margin: auto; }
+.dibujo { display: grid; place-items: center; width: 7.5rem; height: 7.5rem; margin: 0 auto 1rem; border-radius: 50%; background: #e08a3e; color: #14223b; box-shadow: 0 0 0 0.6rem #ffffff1f; animation: saltar 0.7s ease-out; }
+.dibujo svg { width: 4.2rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.tarjeta h2 { margin: 1.4rem 0 0; font-size: 1.6rem; line-height: 1.2; text-wrap: balance; }
+.tarjeta p { margin: 0.5rem 0 0; text-wrap: balance; }
+.tarjeta .total { color: #ffc98f; font-weight: 700; font-size: 1.2rem; }
+.total b { font-size: 4rem; font-weight: 800; line-height: 1.1; }
+.detalle { display: flex; justify-content: center; gap: 0.9rem; margin: 1.3rem 0 0; padding: 0; list-style: none; font-weight: 700; }
+.detalle b { display: block; width: 2.4rem; margin: 0 auto 0.3rem; border-radius: 50%; line-height: 2.4rem; box-shadow: 0 0 0 2px #ffffff70; }
+.confeti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.confeti i { position: absolute; top: -1.2rem; width: 0.8rem; height: 0.8rem; animation: caer 3s ease-in both; }
+.confeti i:nth-child(3n) { border-radius: 50%; }
+.confeti i:nth-child(3n + 1) { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+@keyframes caer { 90% { opacity: 1; } 100% { transform: translateY(105vh) rotate(560deg); opacity: 0; } }
 @media (orientation: landscape) and (max-height: 540px) {
   .panel { inset: calc(3.9rem + env(safe-area-inset-top)) 0 0 auto; width: 44vw; max-height: none; margin: 0; border-radius: 1.4rem 0 0; }
   .guia .marco { width: 48vh; }
@@ -74,5 +95,5 @@ a-scene { position: fixed !important; inset: 0; z-index: 0; }
   .acercar { right: calc(44vw + 0.9rem); }
   .cambiar button { width: 2.4rem; height: 2.4rem; }
 }
-@media (prefers-reduced-motion: reduce) { .guia .marco { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .guia .marco, .puntos b, .dibujo { animation: none; } .confeti { display: none; } }
 .mindar-ui-overlay { display: none !important; }

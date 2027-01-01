@@ -1,12 +1,20 @@
-// WordPress en realidad aumentada - Grupo Gamers
+// WordPress en realidad aumentada, Grupo Gamers
 import { crearEscena, ACENTOS } from './escenas.js';
+import { ICONOS } from './iconos.js';
 
 const $ = (id) => document.getElementById(id);
 const T = window.AFRAME.THREE;
 const parametros = new URLSearchParams(location.search);
 
 const escenas = [];         // escena 3D de cada lámina, creada al verla por primera vez
-const respuestas = {};      // lámina -> true (acierto) o false
+// Puntos según el intento en que se acierta. Desde el segundo acierto seguido a la primera se suma un extra.
+const PUNTOS = [100, 50, 20], EXTRA = 20, CLAVE = 'wordpress-ra-puntos';
+const INSIGNIAS = [   // puntos mínimos, nombre, icono y mensaje
+  [450, 'Experto en WordPress', 'trophy', 'Dominas las cinco láminas.'],
+  [300, 'Conocedor de WordPress', 'medal', 'Vas muy bien. Repasa las que fallaste.'],
+  [0, 'Explorador de WordPress', 'compass', 'Buen comienzo. Lee las partes y vuelve a intentarlo.'],
+];
+let juego = leerJuego();    // aciertos seguidos y respuesta de cada lámina
 let laminas = [], actual = -1, parte = -1, escenaAF = null, visor = null;
 
 /* ---------- Contenido ---------- */
@@ -53,8 +61,7 @@ function marcar() {
   [...$('fichas').children].forEach((b, i) => b.setAttribute('aria-pressed', i === parte));
   [...$('acciones').children].forEach((b, k) => b.setAttribute('aria-pressed', k + 10 === parte));
   [...$('cambiar').children].forEach((b, i) => b.setAttribute('aria-pressed', i === actual));
-  const buenas = Object.values(respuestas).filter(Boolean).length;
-  $('aciertos').textContent = `Aciertos: ${buenas}/${laminas.length}`;
+  $('aciertos').textContent = `Aciertos: ${acertadas().length}/${laminas.length}`;
 }
 
 function elegir(i) {
@@ -76,31 +83,96 @@ function accionar(k) {
   marcar();
 }
 
+/* ---------- Preguntas y puntos ---------- */
+
+// El avance se guarda solo en esta pestaña, para no perderlo al volver al inicio. No se envía a ningún lugar.
+function leerJuego() {
+  try { return JSON.parse(sessionStorage.getItem(CLAVE)) ?? { racha: 0, respuestas: {} }; } catch { return { racha: 0, respuestas: {} }; }
+}
+
+function guardarJuego() {
+  try { sessionStorage.setItem(CLAVE, JSON.stringify(juego)); } catch { /* sin almacenamiento, el avance dura hasta recargar */ }
+}
+
+const acertadas = () => Object.values(juego.respuestas).filter((r) => r.puntos);
+const total = () => acertadas().reduce((suma, r) => suma + r.puntos, 0);
+
+function responder(n, i) {
+  const r = juego.respuestas[n] ??= { fallos: [], puntos: 0, seguidas: 0 };
+  if (!laminas[n].pregunta.opciones[i].correcta) {
+    r.fallos.push(i);
+    juego.racha = 0;
+  } else {
+    if (!r.fallos.length) r.seguidas = ++juego.racha;
+    r.puntos = PUNTOS[Math.min(r.fallos.length, PUNTOS.length - 1)] + (r.seguidas > 1 ? EXTRA : 0);
+  }
+  guardarJuego();
+}
+
 function preguntar() {
-  const { texto, opciones, explicacion } = laminas[actual].pregunta, n = actual;
+  const n = actual, { texto, opciones, explicacion } = laminas[n].pregunta;
   parte = laminas[n].partes.length;
   escenas[n]?.elegir(-1);
-  const salida = crear('p', { className: 'respuesta', hidden: true });
-  const botones = opciones.map((o) => crear('button', {
+  const salida = crear('div', { className: 'respuesta' });
+  const botones = opciones.map((o, i) => crear('button', {
     textContent: o.texto,
-    onclick: (e) => {
-      respuestas[n] ??= o.correcta;   // cuenta el primer intento
-      e.currentTarget.className = o.correcta ? 'bien' : 'mal';
-      e.currentTarget.disabled = true;
-      if (o.correcta) botones.forEach((b) => { b.disabled = true; });
-      salida.hidden = false;
-      salida.textContent = o.correcta ? `Correcto. ${explicacion}` : 'No es esa. Revisa las partes de la lámina o prueba otra opción.';
-      if (o.correcta && Object.keys(respuestas).length === laminas.length) {
-        const buenas = Object.values(respuestas).filter(Boolean).length;
-        salida.textContent += ` Terminaste las cinco láminas con ${buenas} de ${laminas.length} aciertos al primer intento.`;
-      }
-      marcar();
-      salida.scrollIntoView({ block: 'nearest' });
-    },
+    onclick: () => { responder(n, i); pintar(); marcar(); salida.scrollIntoView({ block: 'nearest' }); },
   }));
+  function pintar() {
+    const { fallos = [], puntos = 0, seguidas = 0 } = juego.respuestas[n] ?? {}, intento = fallos.length;
+    botones.forEach((b, i) => {
+      const bien = puntos > 0 && opciones[i].correcta, mal = fallos.includes(i);
+      b.className = bien ? 'bien' : mal ? 'mal' : '';
+      b.disabled = puntos > 0 || mal;
+    });
+    salida.hidden = !puntos && !intento;
+    if (puntos) {
+      const motivo = seguidas > 1 ? `${seguidas} seguidas a la primera` : ['A la primera', 'Al segundo intento', 'Al tercer intento'][Math.min(intento, 2)];
+      salida.replaceChildren(
+        crear('p', { className: 'puntos' }, crear('b', { textContent: `+${puntos} puntos` }), ` ${motivo}. Llevas\u00a0${total()}.`),
+        crear('p', { textContent: `Correcto. ${explicacion}` }),
+      );
+      if (acertadas().length === laminas.length) salida.append(crear('button', { className: 'ver-resultado', textContent: 'Ver mi resultado', onclick: mostrarResultado }));
+    } else if (intento) {
+      salida.replaceChildren(crear('p', { textContent: `No es esa. Revisa las partes de la lámina o prueba otra opción. Si aciertas ahora, sumas ${PUNTOS[Math.min(intento, PUNTOS.length - 1)]} puntos.` }));
+    }
+  }
+  pintar();
   $('contenido').replaceChildren(crear('h3', { textContent: texto }), crear('div', { className: 'opciones' }, ...botones), salida);
   $('panel').scrollTop = 0;
   marcar();
+}
+
+function mostrarResultado() {
+  const puntos = total(), primeras = acertadas().filter((r) => !r.fallos.length).length;
+  const [, insignia, icono, mensaje] = INSIGNIAS.find(([minimo]) => puntos >= minimo);
+  const dibujo = crear('span', { className: 'dibujo' });
+  dibujo.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONOS[icono]}</svg>`;
+  const confeti = crear('div', { className: 'confeti', ariaHidden: 'true' }, ...Array.from({ length: 36 }, (_, i) => {
+    const pieza = crear('i');
+    pieza.style.cssText = `left:${Math.random() * 100}%;background:${['#e08a3e', '#2f9aa0', '#ffc98f', '#4f83cc', '#c9573f'][i % 5]};animation-delay:${Math.random() * 1.2}s;animation-duration:${2.2 + Math.random() * 1.6}s`;
+    return pieza;
+  }));
+  const cerrar = () => { $('resultado').hidden = true; };
+  const seguir = crear('button', { className: 'secundario', textContent: 'Seguir viendo las láminas', onclick: cerrar });
+  const repetir = crear('button', { className: 'principal', textContent: 'Empezar de nuevo', onclick: () => {
+    juego = { racha: 0, respuestas: {} };
+    guardarJuego(); cerrar(); preguntar();
+  } });
+  $('resultado').replaceChildren(confeti, crear('div', { className: 'tarjeta' },
+    dibujo,
+    crear('h2', { id: 'insignia', textContent: insignia }),
+    crear('p', { className: 'total' }, crear('b', { textContent: puntos }), ' puntos'),
+    crear('p', { textContent: `Acertaste ${primeras} de ${laminas.length} a la primera. ${mensaje}` }),
+    crear('ol', { className: 'detalle' }, ...laminas.map((l, i) => {
+      const numero = crear('b', { textContent: l.numero });
+      numero.style.background = ACENTOS[i];
+      return crear('li', {}, numero, `+${juego.respuestas[i].puntos}`);
+    })),
+    crear('div', { className: 'acciones' }, seguir, repetir)));
+  $('resultado').hidden = false;
+  $('resultado').scrollTop = 0;
+  seguir.focus({ preventScroll: true });
 }
 
 /* ---------- Escena ---------- */
