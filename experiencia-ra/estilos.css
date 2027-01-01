@@ -67,9 +67,8 @@ a-scene { position: fixed !important; inset: 0; z-index: 0; }
 .opciones .bien { background: var(--verde); color: #fff; }
 .opciones .mal { background: var(--rojo); color: #fff; }
 .opciones button:disabled { cursor: default; }
-.panel .respuesta { margin-top: 0.7rem; padding-left: 0.8rem; box-shadow: inset 4px 0 0 var(--acento); }
-.respuesta .puntos { margin-bottom: 0.3rem; font-weight: 600; }
-.puntos b { display: inline-block; margin-right: 0.25rem; padding: 0.1rem 0.7rem; border-radius: 1rem; background: var(--verde); color: #fff; font-weight: 800; animation: saltar 0.5s ease-out; }
+.panel .respuesta { margin-top: 0.6rem; padding-left: 0.8rem; box-shadow: inset 4px 0 0 var(--acento); font-size: 0.95rem; line-height: 1.45; }
+.puntos b { display: inline-block; margin-right: 0.25rem; padding: 0 0.55rem; border-radius: 1rem; background: var(--verde); color: #fff; font-weight: 800; animation: saltar 0.5s ease-out; }
 .ver-resultado { width: 100%; min-height: 2.9rem; margin-top: 0.7rem; border-radius: 0.8rem; background: #e08a3e; color: #14223b; font-weight: 800; }
 @keyframes saltar { 0% { transform: scale(0.4); } 60% { transform: scale(1.18); } }
 

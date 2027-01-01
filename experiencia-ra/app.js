@@ -136,14 +136,10 @@ function preguntar() {
     });
     salida.hidden = !puntos && !intento;
     if (puntos) {
-      const motivo = seguidas > 1 ? `${seguidas} seguidas a la primera` : ['A la primera', 'Al segundo intento', 'Al tercer intento'][Math.min(intento, 2)];
-      salida.replaceChildren(
-        crear('p', { className: 'puntos' }, crear('b', { textContent: `+${puntos} puntos` }), ` ${motivo}. Llevas\u00a0${total()}.`),
-        crear('p', { textContent: `Correcto. ${explicacion}` }),
-      );
+      salida.replaceChildren(crear('p', { className: 'puntos' }, crear('b', { textContent: `+${puntos}`, ariaLabel: `${puntos} puntos` }), ` ${seguidas > 1 ? `${seguidas} seguidas. ` : ''}${explicacion}`));
       if (acertadas().length === laminas.length) salida.append(crear('button', { className: 'ver-resultado', textContent: 'Ver mi resultado', onclick: mostrarResultado }));
     } else if (intento) {
-      salida.replaceChildren(crear('p', { textContent: `No es esa. Revisa las partes de la lámina o prueba otra opción. Si aciertas ahora, sumas ${PUNTOS[Math.min(intento, PUNTOS.length - 1)]} puntos.` }));
+      salida.replaceChildren(crear('p', { textContent: `Revisa las partes. Ahora vale ${PUNTOS[Math.min(intento, PUNTOS.length - 1)]} puntos.` }));
     }
   }
   pintar();
