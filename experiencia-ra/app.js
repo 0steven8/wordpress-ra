@@ -61,7 +61,16 @@ function marcar() {
   [...$('fichas').children].forEach((b, i) => b.setAttribute('aria-pressed', i === parte));
   [...$('acciones').children].forEach((b, k) => b.setAttribute('aria-pressed', k + 10 === parte));
   [...$('cambiar').children].forEach((b, i) => b.setAttribute('aria-pressed', i === actual));
-  $('aciertos').textContent = `Aciertos: ${acertadas().length}/${laminas.length}`;
+  marcador();
+}
+
+// Preguntas resueltas y puntos, siempre a la vista en la barra.
+function marcador() {
+  const resueltas = acertadas().length, antes = $('puntos').textContent, ahora = `${total()} pts`;
+  $('resueltas').textContent = `${resueltas}/${laminas.length}`;
+  $('puntos').textContent = ahora;
+  $('marcador').setAttribute('aria-label', `${resueltas} de ${laminas.length} preguntas resueltas, ${total()} puntos`);
+  if (antes && antes !== ahora && !matchMedia('(prefers-reduced-motion: reduce)').matches) $('puntos').animate({ transform: ['none', 'scale(1.35)', 'none'] }, 450);
 }
 
 function elegir(i) {

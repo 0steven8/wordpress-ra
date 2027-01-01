@@ -42,7 +42,8 @@ a-scene { position: fixed !important; inset: 0; z-index: 0; }
 .barra button { width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #ffffff1f; }
 .barra svg { width: 1.5rem; display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 #titulo { flex: 1; line-height: 1.2; }
-#aciertos { padding: 0.25rem 0.7rem; border-radius: 1rem; background: #ffffff1f; font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
+.marcador { display: flex; gap: 0.5rem; padding: 0.25rem 0.7rem; border-radius: 1rem; background: #ffffff1f; font-weight: 600; font-size: 0.85rem; white-space: nowrap; }
+.marcador b { color: #ffc98f; font-weight: 800; }
 .guia { inset: 0; pointer-events: none; display: grid; place-content: center; justify-items: center; gap: 1rem; color: #fff; text-align: center; }
 .guia .marco { width: min(78vw, 60vh, 30rem); aspect-ratio: 3 / 2; border: 4px dashed #fff; border-radius: 1rem; animation: latido 1.8s ease-in-out infinite; }
 .guia p { margin: 0; max-width: 30ch; padding: 0.6rem 1rem; border-radius: 0.8rem; background: #14223bd9; font-weight: 600; }
