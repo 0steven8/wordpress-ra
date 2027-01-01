@@ -92,7 +92,7 @@ function era_laminas(): array {
 			'posts_per_page' => 5,
 		)
 	);
-	return array_map( 'era_leer_lamina', $entradas, range( 1, max( 1, count( $entradas ) ) ) );
+	return $entradas ? array_map( 'era_leer_lamina', $entradas, range( 1, count( $entradas ) ) ) : array();
 }
 
 /** Dirección pública de los datos: /wp-json/experiencia-ra/v1/laminas */
