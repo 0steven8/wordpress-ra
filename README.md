@@ -1,6 +1,6 @@
 # WordPress en realidad aumentada
 
-Cinco láminas que explican el CMS WordPress. Se apunta la cámara del teléfono a una lámina y aparece una escena 3D con partes que se tocan y una pregunta. Un solo enlace sirve para las cinco: la escena depende de la lámina a la que se apunta. No hay que instalar nada.
+Cinco láminas que explican el CMS WordPress. Se apunta la cámara del teléfono a una lámina y aparece una escena 3D con partes que se tocan y una pregunta que suma puntos. Un solo enlace sirve para las cinco: la escena depende de la lámina a la que se apunta. No hay que instalar nada.
 
 **Abrir la experiencia:** https://0steven8.github.io/wordpress-ra/
 
